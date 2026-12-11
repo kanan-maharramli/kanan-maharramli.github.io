@@ -421,6 +421,38 @@ h1, h2, p { margin-top: 0; }
 .project-info h2 { margin: 18px 0 8px; font-family: var(--display); font-size: 21px; letter-spacing: -.05em; }
 .project-info p { margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 
+.contact-main { padding-top: 70px; padding-bottom: 100px; }
+.contact-heading { margin-bottom: 43px; }
+.contact-heading h1 { font-size: clamp(52px, 6vw, 72px); }
+.contact-heading .page-lede { max-width: 610px; }
+.contact-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; align-items: stretch; }
+.contact-card { padding: 30px; border: 1px solid var(--line); background: #efeee8; }
+.contact-card-form { background: var(--paper); }
+.contact-card-title { margin: 0 0 23px; font-family: var(--display); font-size: 21px; letter-spacing: -.05em; }
+.contact-detail { display: grid; grid-template-columns: 35px minmax(0, 1fr); gap: 13px; align-items: start; padding: 16px 0; border-top: 1px solid var(--line); }
+.contact-detail-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: #e4d8c8; color: var(--ink); font-size: 13px; }
+.contact-detail-label { margin: 1px 0 5px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.contact-detail-value { margin: 0; font-size: 12px; line-height: 1.65; }
+.contact-detail-value a { text-decoration-color: #c9c8c0; text-underline-offset: 3px; }
+.connect-block { margin-top: 19px; padding-top: 22px; border-top: 1px solid var(--line); }
+.connect-block h3 { margin: 0 0 13px; font-family: var(--display); font-size: 15px; letter-spacing: -.03em; }
+.social-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-link { display: inline-flex; min-height: 38px; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #d2d0c8; border-radius: 3px; color: var(--ink); font-size: 10px; font-weight: 600; text-decoration: none; transition: background .2s ease, border-color .2s ease; }
+.social-link:hover { border-color: var(--ink); background: #e5e3db; }
+.social-link span:last-child { color: var(--accent); font-size: 13px; }
+
+.contact-form { display: grid; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field { display: grid; gap: 7px; }
+.form-field label { font-size: 10px; font-weight: 700; }
+.form-field input, .form-field textarea { width: 100%; padding: 11px 12px; border: 1px solid #d9d8d1; border-radius: 3px; background: #fff; color: var(--ink); font: inherit; font-size: 12px; }
+.form-field input::placeholder, .form-field textarea::placeholder { color: #a0a19a; }
+.form-field input:focus, .form-field textarea:focus { border-color: var(--accent); outline: 2px solid rgb(225 100 67 / 15%); }
+.form-field textarea { min-height: 135px; resize: vertical; }
+.contact-form .button { justify-self: start; border: 0; cursor: pointer; font-family: var(--sans); }
+.form-message { margin: 0; padding: 13px 15px; border: 1px solid #cbd4c1; background: #edf0e9; color: #46513f; font-size: 12px; line-height: 1.6; }
+.form-message[hidden] { display: none; }
+
 .quest-main { padding-bottom: 100px; }
 .quest-heading { margin-bottom: 49px; }
 .quest-heading h1 { font-size: clamp(48px, 6vw, 70px); }
@@ -494,6 +526,8 @@ h1, h2, p { margin-top: 0; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .quest-columns { grid-template-columns: 1fr; gap: 40px; }
   .skill-tree { max-width: none; }
+  .contact-layout { grid-template-columns: 1fr 1.15fr; gap: 16px; }
+  .contact-card { padding: 23px; }
 }
 
 @media (min-width: 1200px) {
@@ -559,6 +593,8 @@ h1, h2, p { margin-top: 0; }
   .milestone-card { grid-template-columns: 36px minmax(0, 1fr); }
   .milestone-unlock { grid-column: 2; justify-self: start; flex-direction: row; gap: 8px; min-width: 0; padding: 7px 10px; }
   .milestone-list::before { bottom: 48px; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-card { padding: 23px; }
 }
 
 @media (max-width: 520px) {
@@ -577,6 +613,9 @@ h1, h2, p { margin-top: 0; }
   .project-grid { grid-template-columns: 1fr; }
   .skill-tree { padding: 19px; }
   .skill-grid { grid-template-columns: 1fr 1fr; }
+  .contact-main { padding-top: 49px; }
+  .contact-heading { margin-bottom: 30px; }
+  .form-row { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

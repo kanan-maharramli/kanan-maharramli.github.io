@@ -96,3 +96,38 @@ if (quest) {
     });
   });
 }
+
+const contactForm = document.querySelector("[data-contact-form]");
+
+if (contactForm) {
+  const formFields = Array.from(contactForm.querySelectorAll("input, textarea"));
+  const formMessage = contactForm.querySelector("[data-form-message]");
+
+  formFields.forEach((field) => {
+    field.addEventListener("input", () => {
+      field.setCustomValidity("");
+    });
+  });
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    formFields.forEach((field) => field.setCustomValidity(""));
+    const emptyField = formFields.find((field) => field.required && !field.value.trim());
+    if (emptyField) {
+      emptyField.setCustomValidity("Please fill out this field.");
+      emptyField.reportValidity();
+      return;
+    }
+
+    const invalidField = formFields.find((field) => !field.checkValidity());
+    if (invalidField) {
+      invalidField.reportValidity();
+      return;
+    }
+
+    const name = contactForm.elements.name.value.trim();
+    formMessage.hidden = false;
+    formMessage.textContent = `Thanks for reaching out, ${name}! This form does not send emails yet. Please email me directly at meherremlikenan15@gmail.com.`;
+  });
+}
