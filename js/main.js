@@ -34,3 +34,65 @@ if (menuToggle && navigation) {
     }
   });
 }
+
+const quest = document.querySelector("[data-quest]");
+
+if (quest) {
+  const milestoneButtons = Array.from(quest.querySelectorAll(".milestone-unlock"));
+  const totalXp = milestoneButtons.reduce((total, button) => total + Number(button.dataset.xp), 0);
+  const xpValues = quest.querySelectorAll("[data-xp-value]");
+  const progressBar = quest.querySelector("[data-quest-progress]");
+  const progressFill = quest.querySelector("[data-progress-fill]");
+  const progressMessage = quest.querySelector("[data-progress-message]");
+  let earnedXp = 0;
+
+  milestoneButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.disabled) {
+        return;
+      }
+
+      const points = Number(button.dataset.xp);
+      earnedXp += points;
+      button.disabled = true;
+      button.setAttribute("aria-pressed", "true");
+      button.setAttribute("aria-label", `Milestone unlocked: ${points} XP awarded`);
+      button.querySelector(".unlock-copy").textContent = "Unlocked";
+      xpValues.forEach((value) => {
+        value.textContent = String(earnedXp);
+      });
+
+      const percentage = Math.round((earnedXp / totalXp) * 100);
+      progressBar.setAttribute("aria-valuenow", String(earnedXp));
+      progressFill.style.width = `${percentage}%`;
+      progressMessage.textContent = earnedXp === totalXp
+        ? "All milestones unlocked. Quest complete!"
+        : `${percentage}% of the quest complete`;
+    });
+  });
+
+  const filterButtons = Array.from(quest.querySelectorAll("[data-skill-filter]"));
+  const skills = Array.from(quest.querySelectorAll("[data-skill-category]"));
+  const skillCount = quest.querySelector("[data-skill-count]");
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedCategory = button.dataset.skillFilter;
+      let visibleCount = 0;
+
+      filterButtons.forEach((filterButton) => {
+        filterButton.setAttribute("aria-pressed", String(filterButton === button));
+      });
+
+      skills.forEach((skill) => {
+        const isVisible = selectedCategory === "all" || skill.dataset.skillCategory === selectedCategory;
+        skill.hidden = !isVisible;
+        if (isVisible) {
+          visibleCount += 1;
+        }
+      });
+
+      skillCount.textContent = `${visibleCount} ${visibleCount === 1 ? "skill" : "skills"}`;
+    });
+  });
+}

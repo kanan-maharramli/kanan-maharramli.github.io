@@ -421,8 +421,79 @@ h1, h2, p { margin-top: 0; }
 .project-info h2 { margin: 18px 0 8px; font-family: var(--display); font-size: 21px; letter-spacing: -.05em; }
 .project-info p { margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 
+.quest-main { padding-bottom: 100px; }
+.quest-heading { margin-bottom: 49px; }
+.quest-heading h1 { font-size: clamp(48px, 6vw, 70px); }
+.quest-heading .page-lede { max-width: 500px; }
+
+.quest-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 54px;
+  padding: 25px 28px;
+  border: 1px solid var(--line);
+  background: #efeee8;
+}
+
+.quest-dashboard-copy { display: flex; align-items: baseline; gap: 9px; }
+.quest-dashboard-copy strong { font-family: var(--display); font-size: 24px; letter-spacing: -.05em; }
+.quest-dashboard-copy span { color: var(--muted); font-size: 12px; }
+.quest-dashboard h2 { margin: 0 0 7px; font-family: var(--display); font-size: 13px; letter-spacing: -.02em; }
+
+.quest-progress { width: min(390px, 42vw); }
+.quest-progress-track { height: 8px; overflow: hidden; border-radius: 99px; background: #d7d6cf; }
+.quest-progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width .35s ease; }
+.quest-progress-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; color: var(--muted); font-size: 10px; }
+
+.quest-columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr); gap: 54px; align-items: start; }
+.quest-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.quest-section-heading h2 { margin: 8px 0 0; font-family: var(--display); font-size: 25px; letter-spacing: -.06em; }
+.quest-total { color: var(--muted); font-size: 10px; white-space: nowrap; }
+
+.milestone-list { position: relative; display: grid; gap: 12px; }
+.milestone-list::before { position: absolute; top: 24px; bottom: 24px; left: 17px; width: 1px; background: var(--line); content: ""; }
+.milestone-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 18px 17px 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.milestone-card:hover { border-color: #c9c8c0; }
+.milestone-node { z-index: 1; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #d5d4cd; border-radius: 50%; background: var(--paper); color: var(--accent); font-size: 13px; }
+.milestone-content h3 { margin: 0 0 5px; font-family: var(--display); font-size: 14px; letter-spacing: -.03em; }
+.milestone-content p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.milestone-type { display: block; margin-top: 8px; color: #92938c; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.milestone-unlock { display: flex; min-width: 92px; flex-direction: column; align-items: center; gap: 3px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; font-family: var(--sans); }
+.milestone-unlock:hover { border-color: var(--accent); }
+.milestone-unlock:disabled { border-color: #d6ddd0; background: #edf0e9; color: #69705f; cursor: default; }
+.milestone-xp { font-size: 11px; font-weight: 700; }
+.unlock-copy { color: var(--muted); font-size: 9px; }
+
+.skill-tree { padding: 25px; border: 1px solid var(--line); background: #efeee8; }
+.skill-tree .quest-section-heading { margin-bottom: 18px; }
+.skill-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 19px; }
+.skill-filter { padding: 7px 10px; border: 1px solid #d4d3cc; border-radius: 99px; background: transparent; color: var(--muted); cursor: pointer; font-family: var(--sans); font-size: 9px; }
+.skill-filter:hover, .skill-filter[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: white; }
+.skill-count { min-height: 15px; margin: 0 0 10px; color: var(--muted); font-size: 10px; }
+.skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.skill-card { min-height: 74px; padding: 12px; border: 1px solid var(--line); background: var(--paper); }
+.skill-card[hidden] { display: none; }
+.skill-card strong { display: block; font-family: var(--display); font-size: 12px; letter-spacing: -.02em; }
+.skill-card span { display: block; margin-top: 6px; color: var(--muted); font-size: 9px; }
+.quest-hint { margin: 14px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+
 @media (max-width: 900px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quest-columns { grid-template-columns: 1fr; gap: 40px; }
+  .skill-tree { max-width: none; }
 }
 
 @media (min-width: 1200px) {
@@ -482,6 +553,12 @@ h1, h2, p { margin-top: 0; }
   .about-copy { max-width: none; }
   .project-grid { gap: 15px; margin-top: 45px; }
   .project-info { padding: 18px; }
+  .quest-dashboard { grid-template-columns: 1fr; gap: 18px; padding: 21px; }
+  .quest-progress { width: 100%; }
+  .quest-columns { gap: 34px; }
+  .milestone-card { grid-template-columns: 36px minmax(0, 1fr); }
+  .milestone-unlock { grid-column: 2; justify-self: start; flex-direction: row; gap: 8px; min-width: 0; padding: 7px 10px; }
+  .milestone-list::before { bottom: 48px; }
 }
 
 @media (max-width: 520px) {
@@ -498,6 +575,8 @@ h1, h2, p { margin-top: 0; }
   .about-layout { margin-top: 42px; }
   .contact-panel { align-items: flex-start; flex-direction: column; margin-top: 34px; }
   .project-grid { grid-template-columns: 1fr; }
+  .skill-tree { padding: 19px; }
+  .skill-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
