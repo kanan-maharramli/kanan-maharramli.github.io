@@ -44,7 +44,50 @@ if (quest) {
   const progressBar = quest.querySelector("[data-quest-progress]");
   const progressFill = quest.querySelector("[data-progress-fill]");
   const progressMessage = quest.querySelector("[data-progress-message]");
+  const secretReward = quest.querySelector("[data-secret-reward]");
   let earnedXp = 0;
+
+  const launchConfetti = () => {
+    const colors = ["#e16443", "#e3b25f", "#b7c8a9", "#d9a18c", "#8b806e"];
+    const layer = document.createElement("div");
+    layer.className = "quest-confetti";
+    layer.setAttribute("aria-hidden", "true");
+
+    for (let index = 0; index < 24; index += 1) {
+      const piece = document.createElement("span");
+      piece.className = "quest-confetti-piece";
+      piece.style.setProperty("--x", `${Math.random() * 100}%`);
+      piece.style.setProperty("--drift", `${Math.round(Math.random() * 160 - 80)}px`);
+      piece.style.setProperty("--delay", `${Math.round(Math.random() * 250)}ms`);
+      piece.style.setProperty("--spin", `${Math.round(Math.random() * 720 - 360)}deg`);
+      piece.style.setProperty("--piece-color", colors[index % colors.length]);
+      layer.append(piece);
+    }
+
+    document.body.append(layer);
+    window.setTimeout(() => layer.remove(), 2800);
+  };
+
+  const revealSecretReward = () => {
+    if (!secretReward || !secretReward.hidden) {
+      return;
+    }
+
+    secretReward.hidden = false;
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        secretReward.classList.add("is-visible");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        secretReward.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "center",
+        });
+        if (!prefersReducedMotion) {
+          launchConfetti();
+        }
+      });
+    });
+  };
 
   milestoneButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -68,6 +111,9 @@ if (quest) {
       progressMessage.textContent = earnedXp === totalXp
         ? "All milestones unlocked. Quest complete!"
         : `${percentage}% of the quest complete`;
+      if (earnedXp === totalXp) {
+        revealSecretReward();
+      }
     });
   });
 
