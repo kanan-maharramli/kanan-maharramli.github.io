@@ -59,6 +59,53 @@
       </div>
     </section>
 
+    <section class="quest-game" data-quest-game aria-labelledby="quest-game-title">
+      <div class="quest-game-heading">
+        <div>
+          <p class="section-label">TAKE A WALK THROUGH MY JOURNEY</p>
+          <h2 id="quest-game-title">Checkpoint Quest</h2>
+        </div>
+        <p>Walk past each flag to unlock a milestone.</p>
+      </div>
+      <div class="quest-game-viewport" data-game-viewport tabindex="0" role="group" aria-label="Side-scrolling checkpoint path. Use the left and right arrow keys or A and D to move.">
+        <div class="quest-game-track">
+          <div class="quest-game-sky" aria-hidden="true">
+            <span class="game-sun"></span>
+            <span class="game-cloud game-cloud-one"></span>
+            <span class="game-cloud game-cloud-two"></span>
+            <span class="game-hill game-hill-back"></span>
+            <span class="game-hill game-hill-front"></span>
+          </div>
+          <div class="game-road" aria-hidden="true"></div>
+          <ol class="game-checkpoints" aria-label="Six journey checkpoints">
+            <li class="game-checkpoint" style="--checkpoint-position: 15%" data-game-checkpoint data-milestone-index="0" data-title="ADA University · Computer Engineering" data-detail="Start the journey with my first-year Computer Engineering studies."><span class="game-flag">01</span><span class="game-checkpoint-label">ADA University</span></li>
+            <li class="game-checkpoint" style="--checkpoint-position: 29%" data-game-checkpoint data-milestone-index="1" data-title="Python &amp; JavaScript" data-detail="Two programming languages I use to learn and build."><span class="game-flag">02</span><span class="game-checkpoint-label">Python &amp; JS</span></li>
+            <li class="game-checkpoint" style="--checkpoint-position: 43%" data-game-checkpoint data-milestone-index="2" data-title="Logic Gate Circuit" data-detail="A hands-on NOT gate made with a transistor, resistor, and push-button."><span class="game-flag">03</span><span class="game-checkpoint-label">Logic Gate</span></li>
+            <li class="game-checkpoint" style="--checkpoint-position: 57%" data-game-checkpoint data-milestone-index="3" data-title="Autonomous EV3 Robot" data-detail="A LEGO robot programmed for edge-following with JavaScript and MakeCode."><span class="game-flag">04</span><span class="game-checkpoint-label">EV3 Robot</span></li>
+            <li class="game-checkpoint" style="--checkpoint-position: 71%" data-game-checkpoint data-milestone-index="4" data-title="Hour of Code Outreach" data-detail="With Group 62, introducing school students to algorithms."><span class="game-flag">05</span><span class="game-checkpoint-label">Hour of Code</span></li>
+            <li class="game-checkpoint" style="--checkpoint-position: 90%" data-game-checkpoint data-milestone-index="5" data-title="Git &amp; Web Portfolio" data-detail="Version control and a website to share my work and experience."><span class="game-flag">06</span><span class="game-checkpoint-label">Git &amp; Web</span></li>
+          </ol>
+          <div class="game-avatar" data-game-avatar aria-label="Player character" role="img">
+            <span class="avatar-head"></span><span class="avatar-body"></span><span class="avatar-leg avatar-leg-one"></span><span class="avatar-leg avatar-leg-two"></span>
+          </div>
+          <span class="game-start-label" aria-hidden="true">START</span>
+          <span class="game-finish-label" aria-hidden="true">FINISH</span>
+        </div>
+      </div>
+      <div class="quest-game-controls">
+        <p class="game-instructions">Move with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd></p>
+        <div class="game-touch-controls" role="group" aria-label="Touch movement controls">
+          <button type="button" class="game-control-button" data-game-direction="-1" aria-label="Move left">◀ Left</button>
+          <button type="button" class="game-control-button" data-game-direction="1" aria-label="Move right">Right ▶</button>
+        </div>
+      </div>
+      <div class="game-achievement" data-game-achievement role="status" aria-live="polite" hidden>
+        <span class="achievement-mark" aria-hidden="true">✳</span>
+        <div><p class="section-label">CHECKPOINT UNLOCKED</p><h3 data-achievement-title></h3><p data-achievement-detail></p></div>
+        <span class="achievement-xp">+100 XP</span>
+      </div>
+    </section>
+
     <div class="quest-columns">
       <section aria-labelledby="milestones-title">
         <div class="quest-section-heading">
@@ -76,8 +123,8 @@
               <p>First-year Computer Engineering student in Sumqayit, Azerbaijan.</p>
               <span class="milestone-type">Education</span>
             </div>
-            <button class="milestone-unlock" type="button" data-xp="120" aria-pressed="false" aria-describedby="milestone-ada">
-              <span class="milestone-xp">+120 XP</span><span class="unlock-copy">Unlock</span>
+            <button class="milestone-unlock" type="button" data-xp="100" aria-pressed="false" aria-describedby="milestone-ada">
+              <span class="milestone-xp">+100 XP</span><span class="unlock-copy">Unlock</span>
             </button>
           </article>
           <article class="milestone-card">
@@ -94,19 +141,30 @@
           <article class="milestone-card">
             <span class="milestone-node" aria-hidden="true">03</span>
             <div class="milestone-content">
-              <h3 id="milestone-logic">Breadboard Logic Gates</h3>
+              <h3 id="milestone-logic">Logic Gate Circuit</h3>
               <p>Built a physical NOT gate using a transistor, resistor, and push-button.</p>
               <span class="milestone-type">Electronics</span>
             </div>
-            <button class="milestone-unlock" type="button" data-xp="90" aria-pressed="false" aria-describedby="milestone-logic">
-              <span class="milestone-xp">+90 XP</span><span class="unlock-copy">Unlock</span>
+            <button class="milestone-unlock" type="button" data-xp="100" aria-pressed="false" aria-describedby="milestone-logic">
+              <span class="milestone-xp">+100 XP</span><span class="unlock-copy">Unlock</span>
             </button>
           </article>
           <article class="milestone-card">
             <span class="milestone-node" aria-hidden="true">04</span>
             <div class="milestone-content">
-              <h3 id="milestone-hour">Hour of Code · Group 62</h3>
-              <p>Worked with teammates to teach school students the basics of algorithms.</p>
+              <h3 id="milestone-robot">Autonomous EV3 Robot</h3>
+              <p>Programmed an edge-following LEGO MINDSTORMS EV3 robot with JavaScript and MakeCode.</p>
+              <span class="milestone-type">Robotics</span>
+            </div>
+            <button class="milestone-unlock" type="button" data-xp="100" aria-pressed="false" aria-describedby="milestone-robot">
+              <span class="milestone-xp">+100 XP</span><span class="unlock-copy">Unlock</span>
+            </button>
+          </article>
+          <article class="milestone-card">
+            <span class="milestone-node" aria-hidden="true">05</span>
+            <div class="milestone-content">
+              <h3 id="milestone-hour">Hour of Code Outreach</h3>
+              <p>Worked with Group 62 teammates to introduce school students to algorithms.</p>
               <span class="milestone-type">Teaching · SITE 1101</span>
             </div>
             <button class="milestone-unlock" type="button" data-xp="100" aria-pressed="false" aria-describedby="milestone-hour">
@@ -114,25 +172,14 @@
             </button>
           </article>
           <article class="milestone-card">
-            <span class="milestone-node" aria-hidden="true">05</span>
-            <div class="milestone-content">
-              <h3 id="milestone-robot">Autonomous EV3 Robot</h3>
-              <p>Programmed an edge-following LEGO MINDSTORMS EV3 robot with JavaScript and MakeCode.</p>
-              <span class="milestone-type">Robotics</span>
-            </div>
-            <button class="milestone-unlock" type="button" data-xp="110" aria-pressed="false" aria-describedby="milestone-robot">
-              <span class="milestone-xp">+110 XP</span><span class="unlock-copy">Unlock</span>
-            </button>
-          </article>
-          <article class="milestone-card">
             <span class="milestone-node" aria-hidden="true">06</span>
             <div class="milestone-content">
-              <h3 id="milestone-olympiad">VIII English Language Olympiad</h3>
-              <p>Volunteered at the English Language Olympiad.</p>
-              <span class="milestone-type">Volunteering</span>
+              <h3 id="milestone-portfolio">Git &amp; Web Portfolio</h3>
+              <p>Using Git and GitHub to track my work and share my portfolio online.</p>
+              <span class="milestone-type">Web · Version Control</span>
             </div>
-            <button class="milestone-unlock" type="button" data-xp="80" aria-pressed="false" aria-describedby="milestone-olympiad">
-              <span class="milestone-xp">+80 XP</span><span class="unlock-copy">Unlock</span>
+            <button class="milestone-unlock" type="button" data-xp="100" aria-pressed="false" aria-describedby="milestone-portfolio">
+              <span class="milestone-xp">+100 XP</span><span class="unlock-copy">Unlock</span>
             </button>
           </article>
         </div>

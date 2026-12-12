@@ -45,7 +45,35 @@ if (quest) {
   const progressFill = quest.querySelector("[data-progress-fill]");
   const progressMessage = quest.querySelector("[data-progress-message]");
   const secretReward = quest.querySelector("[data-secret-reward]");
+  const game = quest.querySelector("[data-quest-game]");
   let earnedXp = 0;
+  const unlockMilestone = (button) => {
+    if (button.disabled) {
+      return false;
+    }
+
+    const points = Number(button.dataset.xp);
+    earnedXp += points;
+    button.disabled = true;
+    button.setAttribute("aria-pressed", "true");
+    button.setAttribute("aria-label", `Milestone unlocked: ${points} XP awarded`);
+    button.querySelector(".unlock-copy").textContent = "Unlocked";
+    xpValues.forEach((value) => {
+      value.textContent = String(earnedXp);
+    });
+
+    const percentage = Math.round((earnedXp / totalXp) * 100);
+    progressBar.setAttribute("aria-valuenow", String(earnedXp));
+    progressFill.style.width = `${percentage}%`;
+    progressMessage.textContent = earnedXp === totalXp
+      ? "All milestones unlocked. Quest complete!"
+      : `${percentage}% of the quest complete`;
+    if (earnedXp === totalXp) {
+      revealSecretReward();
+    }
+
+    return true;
+  };
 
   const launchConfetti = () => {
     const colors = ["#e16443", "#e3b25f", "#b7c8a9", "#d9a18c", "#8b806e"];
@@ -90,32 +118,123 @@ if (quest) {
   };
 
   milestoneButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      if (button.disabled) {
+    button.addEventListener("click", () => unlockMilestone(button));
+  });
+
+  if (game) {
+    const viewport = game.querySelector("[data-game-viewport]");
+    const track = game.querySelector(".quest-game-track");
+    const avatar = game.querySelector("[data-game-avatar]");
+    const checkpoints = Array.from(game.querySelectorAll("[data-game-checkpoint]"));
+    const achievement = game.querySelector("[data-game-achievement]");
+    const achievementTitle = game.querySelector("[data-achievement-title]");
+    const achievementDetail = game.querySelector("[data-achievement-detail]");
+    const achievementXp = game.querySelector(".achievement-xp");
+    const directionButtons = Array.from(game.querySelectorAll("[data-game-direction]"));
+    const activatedCheckpoints = new Set();
+    const keysDown = new Set();
+    let playerPosition = 3;
+    let movementDirection = 0;
+    let movementTimer = 0;
+
+    const updatePlayerPosition = (amount) => {
+      const previousPosition = playerPosition;
+      playerPosition = Math.max(3, Math.min(96, playerPosition + amount));
+      avatar.style.left = `${playerPosition}%`;
+
+      const avatarX = (playerPosition / 100) * track.scrollWidth;
+      const maxScroll = track.scrollWidth - viewport.clientWidth;
+      viewport.scrollLeft = Math.max(0, Math.min(maxScroll, avatarX - viewport.clientWidth * 0.52));
+
+      if (playerPosition > previousPosition) {
+        checkpoints.forEach((checkpoint, index) => {
+          const checkpointPosition = Number.parseFloat(checkpoint.style.getPropertyValue("--checkpoint-position"));
+          if (playerPosition < checkpointPosition || activatedCheckpoints.has(index)) {
+            return;
+          }
+
+          activatedCheckpoints.add(index);
+          checkpoint.classList.add("is-reached");
+          const milestoneIndex = Number(checkpoint.dataset.milestoneIndex);
+          const awarded = unlockMilestone(milestoneButtons[milestoneIndex]);
+          achievementTitle.textContent = checkpoint.dataset.title;
+          achievementDetail.textContent = checkpoint.dataset.detail;
+          achievementXp.textContent = awarded ? "+100 XP" : "Already earned";
+          achievement.hidden = false;
+          achievement.classList.remove("is-visible");
+          window.requestAnimationFrame(() => achievement.classList.add("is-visible"));
+        });
+      }
+    };
+
+    const stopMoving = () => {
+      movementDirection = 0;
+      if (movementTimer) {
+        window.clearInterval(movementTimer);
+        movementTimer = 0;
+      }
+    };
+
+    const startMoving = (direction) => {
+      if (movementDirection === direction) {
         return;
       }
+      stopMoving();
+      movementDirection = direction;
+      updatePlayerPosition(direction * 1.4);
+      movementTimer = window.setInterval(() => {
+        updatePlayerPosition(movementDirection * 1.4);
+      }, 70);
+    };
 
-      const points = Number(button.dataset.xp);
-      earnedXp += points;
-      button.disabled = true;
-      button.setAttribute("aria-pressed", "true");
-      button.setAttribute("aria-label", `Milestone unlocked: ${points} XP awarded`);
-      button.querySelector(".unlock-copy").textContent = "Unlocked";
-      xpValues.forEach((value) => {
-        value.textContent = String(earnedXp);
-      });
+    const isEditableTarget = (target) => target instanceof Element
+      && Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
 
-      const percentage = Math.round((earnedXp / totalXp) * 100);
-      progressBar.setAttribute("aria-valuenow", String(earnedXp));
-      progressFill.style.width = `${percentage}%`;
-      progressMessage.textContent = earnedXp === totalXp
-        ? "All milestones unlocked. Quest complete!"
-        : `${percentage}% of the quest complete`;
-      if (earnedXp === totalXp) {
-        revealSecretReward();
+    document.addEventListener("keydown", (event) => {
+      if (isEditableTarget(event.target)) {
+        return;
+      }
+      const key = event.key.toLowerCase();
+      if (key === "arrowleft" || key === "a") {
+        event.preventDefault();
+        keysDown.add(key);
+        startMoving(-1);
+      } else if (key === "arrowright" || key === "d") {
+        event.preventDefault();
+        keysDown.add(key);
+        startMoving(1);
       }
     });
-  });
+
+    document.addEventListener("keyup", (event) => {
+      const key = event.key.toLowerCase();
+      keysDown.delete(key);
+      if (key === "arrowleft" || key === "a" || key === "arrowright" || key === "d") {
+        stopMoving();
+        const stillMovingRight = keysDown.has("arrowright") || keysDown.has("d");
+        const stillMovingLeft = keysDown.has("arrowleft") || keysDown.has("a");
+        if (stillMovingRight) {
+          startMoving(1);
+        } else if (stillMovingLeft) {
+          startMoving(-1);
+        }
+      }
+    });
+
+    window.addEventListener("blur", stopMoving);
+    document.addEventListener("pointerup", stopMoving);
+    document.addEventListener("pointercancel", stopMoving);
+
+    directionButtons.forEach((button) => {
+      const direction = Number(button.dataset.gameDirection);
+      button.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        startMoving(direction);
+      });
+    });
+
+    viewport.addEventListener("pointerdown", () => viewport.focus({ preventScroll: true }));
+  }
 
   const filterButtons = Array.from(quest.querySelectorAll("[data-skill-filter]"));
   const skills = Array.from(quest.querySelectorAll("[data-skill-category]"));
