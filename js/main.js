@@ -46,15 +46,19 @@ if (quest) {
   const progressMessage = quest.querySelector("[data-progress-message]");
   const secretReward = quest.querySelector("[data-secret-reward]");
   const game = quest.querySelector("[data-quest-game]");
+  const milestoneCards = Array.from(quest.querySelectorAll(".milestone-card"));
   let earnedXp = 0;
+  let syncMilestoneWithGame = () => {};
   const unlockMilestone = (button) => {
     if (button.disabled) {
       return false;
     }
 
     const points = Number(button.dataset.xp);
+    const milestoneIndex = milestoneButtons.indexOf(button);
     earnedXp += points;
     button.disabled = true;
+    milestoneCards[milestoneIndex].classList.add("is-unlocked");
     button.setAttribute("aria-pressed", "true");
     button.setAttribute("aria-label", `Milestone unlocked: ${points} XP awarded`);
     button.querySelector(".unlock-copy").textContent = "Unlocked";
@@ -71,6 +75,7 @@ if (quest) {
     if (earnedXp === totalXp) {
       revealSecretReward();
     }
+    syncMilestoneWithGame(milestoneIndex);
 
     return true;
   };
@@ -117,8 +122,21 @@ if (quest) {
     });
   };
 
-  milestoneButtons.forEach((button) => {
+  milestoneButtons.forEach((button, index) => {
+    const card = milestoneCards[index];
     button.addEventListener("click", () => unlockMilestone(button));
+    card.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("button")) {
+        return;
+      }
+      unlockMilestone(button);
+    });
+    card.addEventListener("keydown", (event) => {
+      if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        unlockMilestone(button);
+      }
+    });
   });
 
   if (game) {
@@ -137,19 +155,48 @@ if (quest) {
     let movementDirection = 0;
     let movementTimer = 0;
 
+    const updateCamera = () => {
+      const avatarX = (playerPosition / 100) * track.scrollWidth;
+      const maxScroll = track.scrollWidth - viewport.clientWidth;
+      viewport.scrollLeft = Math.max(0, Math.min(maxScroll, avatarX - viewport.clientWidth * 0.52));
+    };
+
+    const showAchievement = (checkpoint, awarded) => {
+      achievementTitle.textContent = checkpoint.dataset.title;
+      achievementDetail.textContent = checkpoint.dataset.detail;
+      achievementXp.textContent = awarded ? "+100 XP" : "Already earned";
+      achievement.hidden = false;
+      achievement.classList.remove("is-visible");
+      window.requestAnimationFrame(() => achievement.classList.add("is-visible"));
+    };
+
+    syncMilestoneWithGame = (milestoneIndex) => {
+      const checkpoint = checkpoints.find(
+        (item) => Number(item.dataset.milestoneIndex) === milestoneIndex,
+      );
+      if (!checkpoint) {
+        return;
+      }
+
+      activatedCheckpoints.add(checkpoints.indexOf(checkpoint));
+      checkpoint.classList.add("is-reached");
+      const checkpointPosition = Number.parseFloat(checkpoint.style.getPropertyValue("--checkpoint-position"));
+      playerPosition = Math.max(playerPosition, checkpointPosition);
+      avatar.style.left = `${playerPosition}%`;
+      updateCamera();
+      showAchievement(checkpoint, true);
+    };
+
     const updatePlayerPosition = (amount) => {
       const previousPosition = playerPosition;
       playerPosition = Math.max(3, Math.min(96, playerPosition + amount));
       avatar.style.left = `${playerPosition}%`;
-
-      const avatarX = (playerPosition / 100) * track.scrollWidth;
-      const maxScroll = track.scrollWidth - viewport.clientWidth;
-      viewport.scrollLeft = Math.max(0, Math.min(maxScroll, avatarX - viewport.clientWidth * 0.52));
+      updateCamera();
 
       if (playerPosition > previousPosition) {
         checkpoints.forEach((checkpoint, index) => {
           const checkpointPosition = Number.parseFloat(checkpoint.style.getPropertyValue("--checkpoint-position"));
-          if (playerPosition < checkpointPosition || activatedCheckpoints.has(index)) {
+          if (checkpointPosition <= previousPosition || playerPosition < checkpointPosition || activatedCheckpoints.has(index)) {
             return;
           }
 
@@ -157,12 +204,9 @@ if (quest) {
           checkpoint.classList.add("is-reached");
           const milestoneIndex = Number(checkpoint.dataset.milestoneIndex);
           const awarded = unlockMilestone(milestoneButtons[milestoneIndex]);
-          achievementTitle.textContent = checkpoint.dataset.title;
-          achievementDetail.textContent = checkpoint.dataset.detail;
-          achievementXp.textContent = awarded ? "+100 XP" : "Already earned";
-          achievement.hidden = false;
-          achievement.classList.remove("is-visible");
-          window.requestAnimationFrame(() => achievement.classList.add("is-visible"));
+          if (!awarded) {
+            showAchievement(checkpoint, false);
+          }
         });
       }
     };

@@ -524,6 +524,10 @@ h1, h2, p { margin-top: 0; }
 }
 
 .milestone-card:hover { border-color: #c9c8c0; }
+.milestone-card[tabindex="0"] { cursor: pointer; }
+.milestone-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.milestone-card.is-unlocked { border-color: #d6ddd0; background: #f6f7f2; }
+.milestone-card.is-unlocked .milestone-node { border-color: #cbd4c1; background: #edf0e9; color: #69705f; }
 .milestone-node { z-index: 1; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #d5d4cd; border-radius: 50%; background: var(--paper); color: var(--accent); font-size: 13px; }
 .milestone-content h3 { margin: 0 0 5px; font-family: var(--display); font-size: 14px; letter-spacing: -.03em; }
 .milestone-content p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
